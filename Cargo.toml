@@ -1,0 +1,40 @@
+[package]
+name = "leptos-text-demo"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "leptos-text-demo"
+path = "src/main.rs"
+required-features = ["ssr"]
+
+[dependencies]
+async-stream = { version = "0.3", optional = true }
+futures = "0.3"
+gloo-net = { version = "0.6", default-features = false, features = ["eventsource"] }
+serde = { version = "1", features = ["derive"], optional = true }
+url = "2"
+any_spawner = { version = "0.3", features = ["tokio"], optional = true }
+leptos = "0.8"
+wasm-bindgen = { version = "0.2", optional = true }
+axum = { version = "0.8", optional = true }
+leptos_axum = { version = "0.8", optional = true }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "time"], optional = true }
+tower-http = { version = "0.6", features = ["fs"], optional = true }
+unicode-segmentation = { version = "1", optional = true }
+
+[features]
+hydrate = ["leptos/hydrate", "dep:wasm-bindgen"]
+ssr = ["leptos/ssr", "dep:any_spawner", "dep:async-stream", "dep:axum", "dep:leptos_axum", "dep:serde", "dep:tokio", "dep:tower-http", "dep:unicode-segmentation"]
+
+[package.metadata.leptos]
+output-name = "text-demo"
+site-root = "target/site"
+site-pkg-dir = "pkg"
+assets-dir = "public"
+site-addr = "127.0.0.1:3000"
+bin-features = ["ssr"]
+lib-features = ["hydrate"]

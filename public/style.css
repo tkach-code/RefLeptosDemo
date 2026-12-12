@@ -1,0 +1,15 @@
+:root {
+    font-family: "DM Sans", system-ui, sans-serif;
+    color: #172f32;
+    background: #f5f7f4;
+}
+main { max-width: 38rem; margin: 8vh auto; padding: 1.5rem; }
+h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.08; }
+h2 { font-size: 1.1rem; }
+label { display: block; font-weight: 600; }
+input, button { font: inherit; border-radius: .4rem; padding: .65rem .9rem; }
+input { width: 100%; box-sizing: border-box; margin: .5rem 0 1rem; border: 1px solid #718481; }
+section { border-top: 1px solid #b9c9c4; padding: .5rem 0; }
+button { cursor: pointer; color: white; background: #175b55; border: 0; }
+button:disabled { opacity: .65; }
+output { display: block; min-height: 1.5em; margin: .8rem 0; white-space: pre-wrap; overflow-wrap: anywhere; }
